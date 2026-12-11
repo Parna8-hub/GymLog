@@ -87,5 +87,5 @@ function newEx(){const n=prompt('Название упражнения');if(!n)r
 function exp(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='gymlog.json';a.click()}
 function imp(i){const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);localStorage.gymlog=JSON.stringify(x);S=loadState();save();render()}catch(e){alert('Ошибка файла')}};r.readAsText(i.files[0])}
 render();
-if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').then(r=>r.update()).catch(()=>{});
 </script></body></html>
